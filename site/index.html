@@ -20,6 +20,23 @@
       applyTheme();
       dark.addEventListener('change', applyTheme);
     })();
+    // Тестовий дизайн «Цінник»: ?ui=tsinnyk вмикає (запам'ятовується), ?ui=0 — повертає звичайний.
+    (function () {
+      var u = new URLSearchParams(location.search).get('ui');
+      try {
+        if (u === 'tsinnyk') localStorage.setItem('ui', u);
+        else if (u != null) localStorage.removeItem('ui');
+        u = localStorage.getItem('ui');
+      } catch (e) {}
+      if (u !== 'tsinnyk') return;
+      var h = document.documentElement;
+      h.dataset.ui = u;
+      h.dataset.theme = 'light';
+      window.applyTheme = function () { h.dataset.theme = 'light'; };
+      document.querySelector('meta[name=theme-color]').content = '#2F7D4F';
+      document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">' +
+        '<link rel="stylesheet" href="skin-tsinnyk.css?v=111">');
+    })();
   </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -27,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=110">
+  <link rel="stylesheet" href="style.css?v=111">
 </head>
 <body>
   <header class="top">
@@ -98,6 +115,6 @@
   </footer>
 
   <!-- ?v= — та сама версія, що CACHE у sw.js: старий HTML ніколи не отримає новий скрипт (і навпаки) -->
-  <script type="module" src="app.js?v=110"></script>
+  <script type="module" src="app.js?v=111"></script>
 </body>
 </html>
