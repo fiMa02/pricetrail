@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жаба переїхала</title>
+<meta name="robots" content="noindex">
+<script>
+// Сайт «Жаба — історія цін» переїхав: fima02.github.io/pricetrail/… → fima02.github.io/zhaba/…
+// Переносимо на ту саму сторінку (шлях, ?параметри і #/товар зберігаються).
+// Нова адреса — та сама сторінка на fima02.github.io/zhaba/… (GitHub далі переводить на домен сайту).
+var to = location.href.replace(/#.*$/, '').replace(/\/pricetrail(?=\/|$|\?)/, '/zhaba');
+// Збережене в браузері (обране, список покупок, місто, налаштування) прив'язане до адреси, тож передаємо його
+// новому сайту в частині посилання після # (вона не йде на сервер); там воно переноситься без перезапису.
+try {
+  var s = {};
+  for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i), v = localStorage.getItem(k); if (v != null && v.length < 100000) s[k] = v; }
+  if (Object.keys(s).length) {
+    var bytes = new TextEncoder().encode(JSON.stringify({ s: s, h: location.hash }));
+    var bin = '';
+    for (var j = 0; j < bytes.length; j++) bin += String.fromCharCode(bytes[j]);
+    to += '#move=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } else to += location.hash;
+} catch (e) { to += location.hash; }
+// Старий сервіс-воркер (у встановленого застосунку) прибираємо, щоб він не показував стару копію.
+if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+location.replace(to);
+</script>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;color:#2E2A26;background:#F6F2EA}a{color:#2F7D4F}</style>
+</head>
+<body>
+<h1>🐸 Жаба переїхала</h1>
+<p>Нова адреса: <a id="go" href="https://fima02.github.io/zhaba/">fima02.github.io/zhaba</a></p>
+<script>document.getElementById('go').href = to;</script>
+</body>
+</html>
